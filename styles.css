@@ -343,6 +343,10 @@ img, video {
   100% { opacity: 0.5; transform: translateX(0); }
 }
 
+.equipment-reference {
+  display: none;
+}
+
 /* レスポンシブ対応 */
 @media (max-width: 768px) {
   .slide {
@@ -362,6 +366,9 @@ img, video {
   .top-card .right-col {
     padding: 8px 10px;
   }
+  .top-card .left-col {
+    display: none;
+  }
   .top-card .attention-title {
     font-size: 18px;
     margin-bottom: 5px;
@@ -375,21 +382,23 @@ img, video {
     line-height: 1.6;
   }
   .step-slide {
-    padding-top: calc(var(--top-card-height, 20vh) + 20px);
+    height: 100svh;
+    overflow-y: auto;
+    padding-top: calc(var(--top-card-height, 20vh) + 16px);
   }
   .step-card {
     flex-direction: column;
     width: 100vw;
     margin: 0;
     height: auto; /* 強制的な高さを解除し、要素が詰まるようにする */
+    min-height: calc(100svh - var(--top-card-height, 20vh) - 16px);
     gap: 0;
   }
   .video-container {
     position: relative;
     width: 100%;
     flex: none; /* 無駄な余白を消すためflex指定を解除 */
-    height: auto;
-    aspect-ratio: 16 / 9; /* 動画の比率を維持 */
+    height: clamp(150px, 25svh, 210px);
   }
   .step-video {
     position: absolute;
@@ -402,7 +411,7 @@ img, video {
   .step-content {
     width: 100%;
     flex: none;
-    padding: 1.5rem 1rem;
+    padding: 1.5rem 1rem 1rem;
     justify-content: flex-start;
   }
   .step-number {
@@ -413,5 +422,29 @@ img, video {
     width: 40px;
     height: 40px;
     font-size: 1.1rem;
+  }
+  .step-description {
+    font-size: 1rem;
+  }
+  .equipment-reference {
+    display: block;
+    width: min(84vw, 320px);
+    margin: auto auto 18px;
+    padding: 10px;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: #f8fafc;
+  }
+  .equipment-reference figcaption {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+  .equipment-reference img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
   }
 }

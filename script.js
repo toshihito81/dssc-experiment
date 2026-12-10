@@ -4,6 +4,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const topCard = document.getElementById('top-card');
   const videos = document.querySelectorAll('video');
 
+  // On phones, show a larger equipment reference below each procedure.
+  document.querySelectorAll('.step-card').forEach(card => {
+    const reference = document.createElement('figure');
+    reference.className = 'equipment-reference';
+    const caption = document.createElement('figcaption');
+    caption.textContent = '器具一覧';
+    const image = document.createElement('img');
+    image.src = document.querySelector('.equipment-img-top').getAttribute('src');
+    image.alt = '器具一覧：①台座、②カバー、③ホルダー、④大クリップ、⑤小クリップ、⑥ステンレス電極、⑦ガラス電極';
+    reference.append(caption, image);
+    card.append(reference);
+  });
+
   // Keep the procedure below the warning card when its text wraps on narrow screens.
   const topCardResizeObserver = new ResizeObserver(() => {
     document.documentElement.style.setProperty('--top-card-height', `${topCard.offsetHeight}px`);
